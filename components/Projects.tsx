@@ -1,0 +1,128 @@
+"use client";
+
+import { projects } from "@/config/content";
+import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+export default function Projects() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="projects" className="section-padding">
+      <div ref={ref} className={`max-w-5xl mx-auto transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
+        <div className="flex items-center gap-3 mb-4">
+          <span className="text-accent font-mono text-sm">05.</span>
+          <h2 className="section-title">Featured Projects</h2>
+        </div>
+        <p className="section-subtitle">Proyectos destacados del CV</p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`card card-hover group relative overflow-hidden transition-all duration-700 delay-${(index + 1) * 150} ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            >
+              <div
+                className="absolute top-0 left-0 w-full h-1 opacity-60"
+                style={{ background: `linear-gradient(to right, ${project.accentColor}, transparent)` }}
+              />
+
+              <div className="flex items-start justify-between mb-6">
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
+                    style={{ backgroundColor: `${project.accentColor}15` }}
+                  >
+                    {project.emoji}
+                  </div>
+                  <div>
+                    <span
+                      className="text-xs font-medium px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: `${project.accentColor}15`, color: project.accentColor }}
+                    >
+                      {project.category}
+                    </span>
+                    <h3 className="text-xl font-semibold text-white mt-1 group-hover:text-accent transition-colors">
+                      {project.name}
+                    </h3>
+                  </div>
+                </div>
+
+                {project.highlight && (
+                  <span className="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full font-medium">
+                    Featured
+                  </span>
+                )}
+              </div>
+
+              <div className="bg-gradient-to-br from-dark to-dark-card rounded-xl border border-dark-border overflow-hidden mb-6 min-h-[200px] flex items-center justify-center relative">
+                <div
+                  className="absolute inset-0 opacity-10"
+                  style={{
+                    backgroundImage: `radial-gradient(circle at 50% 50%, ${project.accentColor}40, transparent 70%)`,
+                  }}
+                />
+                <div className="text-center relative z-10">
+                  <div className="text-5xl mb-3">{project.emoji}</div>
+                  <p className="text-gray-500 text-sm">Preview image</p>
+                  <p className="text-gray-600 text-xs mt-1">Agregar imagen en /public/projects/</p>
+                </div>
+              </div>
+
+              <p className="text-gray-400 text-sm leading-relaxed mb-5">{project.description}</p>
+
+              <div className="flex flex-wrap gap-2 mb-6">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 bg-dark text-gray-400 text-xs rounded-lg border border-dark-border hover:border-accent/30 transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-white bg-accent hover:bg-accent-light px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+                  >
+                    View live <ExternalLink size={14} />
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-gray-400 hover:text-white border border-dark-border hover:border-accent/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
+                  >
+                    <Github size={14} /> Source
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
