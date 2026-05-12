@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -12,6 +13,9 @@ const config: Config = {
         dark: "#0a0a0f",
         "dark-card": "#111118",
         "dark-border": "#1e1e2e",
+        light: "#fafafa",
+        "light-card": "#ffffff",
+        "light-border": "#e5e7eb",
         accent: "#6366f1",
         "accent-light": "#818cf8",
         "accent-glow": "#6366f140",

@@ -8,6 +8,7 @@ import Skills from "@/components/Skills";
 import N8nShowcase from "@/components/N8nShowcase";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Federico Gewisgold — Backend & Automation Developer",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-dark text-gray-100">
+    <main className="min-h-screen bg-light dark:bg-dark text-gray-900 dark:text-gray-100">
       <Navbar />
       <Hero />
       <About />
@@ -32,11 +33,7 @@ export default function Home() {
       <N8nShowcase />
       <Projects />
       <Contact />
-      <footer className="py-8 text-center border-t border-dark-border">
-        <p className="text-gray-600 text-sm">
-          © {new Date().getFullYear()} Federico Gewisgold. Built with Next.js + Tailwind.
-        </p>
-      </footer>
+      <Footer />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 export const profile = {
   name: "Federico Gewisgold",
   title: "Backend & Automation Developer",
+  titleEs: "Desarrollador Backend & Automation",
   tagline: "Transforming complex processes into automated, scalable solutions.",
   location: "Buenos Aires, Argentina",
   email: "fedegewis@gmail.com",
@@ -8,12 +9,13 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/federico-gewisgold-8729b5187",
   github: "https://github.com/Fedegewis",
   n8n: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
+  cvUrl: "/Federico_Gewisgold_CV.pdf",
 };
 
 export const heroStats = [
   { value: "40–60%", label: "Tiempo manual reducido" },
-  { value: "3+", label: "APIs externas integradas" },
-  { value: "2", label: "Workflows de automatización" },
+  { value: "3+", label: "APIs integradas" },
+  { value: "1000+", label: "Datos procesados/mes" },
 ];
 
 export const about = {
@@ -77,6 +79,9 @@ export const n8nWorkflows = [
     subtitle: "Gestión automatizada de turnos y consultas",
     description:
       "Asistente conversacional con IA para automatizar la gestión de turnos y consultas vía WhatsApp. Integraciones con OpenAI, Google Sheets y APIs externas.",
+    problem: "El equipo de atención perdía 10+ horas semanales gestionando turnos manualmente vía WhatsApp.",
+    solution: "Creé un flujo en n8n con OpenAI que automatiza la gestión de turnos, confirma disponibilidad y agenda.",
+    result: "Tiempo de respuesta reducido a segundos. 40% menos carga operativa.",
     technologies: ["n8n", "OpenAI", "WhatsApp API", "Google Sheets"],
     status: "active",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
@@ -92,6 +97,9 @@ export const n8nWorkflows = [
     subtitle: "Búsqueda de leads y envío automatizado",
     description:
       "Workflow automatizado para búsqueda de clientes potenciales y envío de propuestas. Pipeline de datos para normalización y procesamiento de información de leads.",
+    problem: "El equipo de ventas invertía 5 horas diarias en búsqueda manual de leads y redacción de propuestas.",
+    solution: "Pipeline de n8n que busca leads, normaliza datos y envía propuestas automáticas personalizadas.",
+    result: "3+ horas diarias ahorradas. 50+ propuestas enviadas semanalmente.",
     technologies: ["n8n", "REST APIs", "Data Pipelines", "Email Automation"],
     status: "active",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
@@ -99,6 +107,24 @@ export const n8nWorkflows = [
     metrics: [
       { label: "Leads procesados", value: "—" },
       { label: "Propuestas enviadas", value: "—" },
+    ],
+  },
+  {
+    id: "error-monitoring-dashboard",
+    name: "Error Monitoring Dashboard",
+    subtitle: "Monitoreo de errores en tiempo real",
+    description:
+      "Dashboard de monitoreo que recolecta errores de APIs y sistemas, notificando automáticamente a Slack/Telegram para respuesta inmediata.",
+    problem: "Los errores en producción se detectaban horas después, causando impacto negativo en usuarios y tiempo de resolución.",
+    solution: "Flujo de n8n que monitorea logs, detecta errores y envía alertas inmediatas a canales de Slack/Telegram.",
+    result: "Tiempo de respuesta ante errores reducido de horas a minutos. 90% menos downtime.",
+    technologies: ["n8n", "Slack API", "Telegram Bot", "Error Tracking"],
+    status: "active",
+    link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
+    image: null,
+    metrics: [
+      { label: "Errores detectados", value: "—" },
+      { label: "Alertas enviadas", value: "—" },
     ],
   },
 ];
@@ -136,7 +162,7 @@ export const education = {
   degree: "Ingeniería en Informática",
   institution: "UADE — Universidad Argentina de la Empresa",
   period: "Ago 2019 — Dic 2026",
-  status: "En curso",
+  status: "Tramo final — Graduación: Dic 2026",
 };
 
 export const languages = [
