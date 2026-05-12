@@ -30,9 +30,13 @@ export default function Navbar() {
 
   const getLabel = (key: string) => {
     const keys = key.split(".");
-    return keys.reduce((obj, k) => obj?.[k], t as Record<string, unknown>) as string || key;
-  };
 
+    const result = keys.reduce<any>((obj, k) => {
+      return obj?.[k];
+    }, t);
+
+    return (result as string) || key;
+  };
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
