@@ -29,6 +29,10 @@ export default function Hero() {
             <span className="text-sm text-accent-light">{t.available}</span>
           </div>
 
+          <p className="text-lg md:text-xl text-accent font-medium mb-4 max-w-2xl mx-auto">
+            {t.quickIntro}
+          </p>
+
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
             {profile.name.split(" ")[0]}{" "}
             <span className="bg-gradient-to-r from-accent to-purple-400 bg-clip-text text-transparent">
@@ -37,9 +41,6 @@ export default function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-2">
-            {profile.title}
-          </p>
-          <p className="text-lg md:text-xl text-gray-500 dark:text-gray-500 max-w-2xl mx-auto mb-6">
             {lang === "es" ? profile.titleEs : profile.title}
           </p>
 

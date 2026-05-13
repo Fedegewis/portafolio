@@ -1,7 +1,7 @@
 export const profile = {
   name: "Federico Gewisgold",
-  title: "Backend & Automation Developer",
-  titleEs: "Desarrollador Backend & Automation",
+  title: "Ingeniero en Informática | Especialista en Automatización de Procesos & Backend Developer",
+  titleEs: "Ingeniero en Informática | Especialista en Automatización de Procesos & Backend Developer",
   tagline: "Transforming complex processes into automated, scalable solutions.",
   location: "Buenos Aires, Argentina",
   email: "fedegewis@gmail.com",
@@ -28,9 +28,9 @@ export const experience = [
     role: "Backend & Automation Developer",
     period: "Oct 2024 — Present",
     description:
-      "Diseñé e implementé pipelines de datos para automatizar flujos entre múltiples sistemas, mejorando la disponibilidad y consistencia de los datos. Implementé pipelines de web scraping para recolectar, procesar y estructurar datos desde múltiples fuentes de forma automatizada. Diseñé integraciones con +3 APIs externas para sincronizar datos entre sistemas.",
-    highlight: "Optimicé procesos operativos, reduciendo aproximadamente un 40–60% el tiempo manual en tareas repetitivas.",
-    technologies: ["Python", "JavaScript", "REST APIs", "Data Pipelines", "Web Scraping", "n8n", "OpenAI"],
+      "Diseñé e implementé pipelines de datos para automatizar flujos entre múltiples sistemas, mejorando la disponibilidad y consistencia de los datos. Implementé pipelines de web scraping para recolectar, procesar y estructurar datos desde múltiples fuentes de forma automatizada. Diseñé integraciones con +3 APIs externas para sincronizar datos entre sistemas. Aplicación de metodología ágil (Scrum) en sprints de dos semanas.",
+    highlight: "Optimicé procesos operativos, reduciendo aproximadamente un 40–60% el tiempo manual en tareas repetitivas. Despliegue de pipelines en contenedores Docker para ambientes de producción.",
+    technologies: ["Python", "JavaScript", "REST APIs", "Data Pipelines", "Web Scraping", "n8n", "OpenAI", "Docker", "CI/CD", "Metodología Ágil"],
     color: "#6366f1",
   },
   {
@@ -38,9 +38,9 @@ export const experience = [
     role: "Junior Solution Architect",
     period: "Ene 2024 — Abr 2024",
     description:
-      "Participé en el diseño e implementación de soluciones utilizando React, Node.js y AWS. Colaboré en migraciones cloud y adaptación de sistemas a entornos AWS. Desarrollé dashboards para monitoreo y visualización de métricas operativas.",
+      "Participé en el diseño e implementación de soluciones utilizando React, Node.js y AWS. Colaboré en migraciones cloud y adaptación de sistemas a entornos AWS. Desarrollé dashboards para monitoreo y visualización de métricas operativas. Trabajo colaborativo con equipos multifuncionales siguiendo prácticas ágiles.",
     highlight: "Diseño de soluciones técnicas con equipos técnicos y de negocio.",
-    technologies: ["React", "Node.js", "AWS", "Cloud Migration", "Dashboards"],
+    technologies: ["React", "Node.js", "AWS", "Cloud Migration", "Dashboards", "Docker", "Metodología Ágil"],
     color: "#8b5cf6",
   },
   {
@@ -48,9 +48,9 @@ export const experience = [
     role: "Junior Developer",
     period: "Sep 2021 — Dic 2023",
     description:
-      "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins.",
+      "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins. Colaboración en equipo siguiendo metodología ágil.",
     highlight: "Colaboración con equipos de QA para mejorar la estabilidad y rendimiento del software.",
-    technologies: ["Java", "Angular", "SQL", "Git", "Jenkins", "CI/CD"],
+    technologies: ["Java", "Angular", "SQL", "Git", "Jenkins", "CI/CD", "Metodología Ágil"],
     color: "#10b981",
   },
 ];
@@ -85,7 +85,7 @@ export const n8nWorkflows = [
     technologies: ["n8n", "OpenAI", "WhatsApp API", "Google Sheets"],
     status: "active",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
-    image: null,
+    image: "/workflows/whatsapp-preview.png",
     metrics: [
       { label: "Turnos automatizados", value: "—" },
       { label: "Respuestas IA", value: "—" },
@@ -103,7 +103,7 @@ export const n8nWorkflows = [
     technologies: ["n8n", "REST APIs", "Data Pipelines", "Email Automation"],
     status: "active",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
-    image: null,
+    image: "/workflows/client-search-preview.png",
     metrics: [
       { label: "Leads procesados", value: "—" },
       { label: "Propuestas enviadas", value: "—" },
@@ -134,11 +134,14 @@ export const projects = [
     id: "whatsapp-ai-assistant",
     name: "AI WhatsApp Assistant",
     category: "Automation / AI",
+    impact: "40% reducción en carga operativa | Tiempo de respuesta: de horas a segundos",
     description:
       "Desarrollé un asistente conversacional con IA para automatizar la gestión de turnos y consultas vía WhatsApp. Diseñé e implementé integraciones con APIs externas, Google Sheets mediante n8n y OpenAI, optimizando tiempos de respuesta y reduciendo tareas manuales en procesos de atención.",
+    demo: null,
     technologies: ["n8n", "OpenAI", "WhatsApp API", "Google Sheets", "JavaScript"],
     github: null,
-    live: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
+    live: null,
+    image: null,
     highlight: true,
     accentColor: "#6366f1",
     emoji: "💬",
@@ -147,11 +150,14 @@ export const projects = [
     id: "job-scraping",
     name: "Job Scraping & Data Pipeline Platform",
     category: "Data Engineering / Python",
+    impact: "1000+ ofertas procesadas/mes | 80% tiempo reducido en búsqueda manual",
     description:
       "Plataforma de scraping y procesamiento de datos para recolectar ofertas laborales desde múltiples fuentes. Diseñé e implementé pipelines de datos en Python para normalización, procesamiento y almacenamiento de información, mejorando la disponibilidad, acceso y reutilización de los datos.",
+    demo: null,
     technologies: ["Python", "Web Scraping", "Data Pipelines", "MySQL", "REST APIs"],
     github: null,
     live: null,
+    image: null,
     highlight: true,
     accentColor: "#10b981",
     emoji: "📊",

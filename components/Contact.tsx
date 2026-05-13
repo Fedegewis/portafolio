@@ -125,7 +125,7 @@ export default function Contact() {
             <span>{t.github}</span>
           </a>
           <a
-            href={`mailto:${profile.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${encodeURIComponent("Hola Federico, me gustaría contactarte")}`}
             className="flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-light text-white rounded-xl transition-all duration-200 font-medium hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
           >
             <Mail size={18} />

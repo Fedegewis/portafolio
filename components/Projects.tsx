@@ -3,7 +3,7 @@
 import { projects } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function Projects() {
@@ -75,18 +75,35 @@ export default function Projects() {
                 )}
               </div>
 
-              <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card rounded-xl border border-light-border dark:border-dark-border overflow-hidden mb-6 min-h-[200px] flex items-center justify-center relative">
-                <div
-                  className="absolute inset-0 opacity-10"
-                  style={{
-                    backgroundImage: `radial-gradient(circle at 50% 50%, ${projects[index].accentColor}40, transparent 70%)`,
-                  }}
-                />
-                <div className="text-center relative z-10">
-                  <div className="text-5xl mb-3">{projects[index].emoji}</div>
-                  <p className="text-gray-500 dark:text-gray-500 text-sm">{t.previewImage}</p>
-                  <p className="text-gray-400 dark:text-gray-600 text-xs mt-1">{t.addImage}</p>
+              {project.impact && (
+                <div className="flex items-center gap-2 mb-4 px-3 py-2 bg-accent/5 border border-accent/20 rounded-lg">
+                  <span className="text-xs font-medium text-accent">{t.impact}:</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">{project.impact}</span>
                 </div>
+              )}
+
+              <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card rounded-xl border border-light-border dark:border-dark-border overflow-hidden mb-6 min-h-[200px] flex items-center justify-center relative">
+                {projects[index].image ? (
+                  <img
+                    src={projects[index].image}
+                    alt={project.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 opacity-10"
+                    style={{
+                      backgroundImage: `radial-gradient(circle at 50% 50%, ${projects[index].accentColor}40, transparent 70%)`,
+                    }}
+                  />
+                )}
+                {!projects[index].image && (
+                  <div className="text-center relative z-10">
+                    <div className="text-5xl mb-3">{projects[index].emoji}</div>
+                    <p className="text-gray-500 dark:text-gray-500 text-sm">{t.previewImage}</p>
+                    <p className="text-gray-400 dark:text-gray-600 text-xs mt-1">{t.addImage}</p>
+                  </div>
+                )}
               </div>
 
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{project.description}</p>
@@ -103,6 +120,16 @@ export default function Projects() {
               </div>
 
               <div className="flex items-center gap-4">
+                {projects[index].demo && (
+                  <a
+                    href={projects[index].demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 border border-purple-500/30 hover:border-purple-500/50 bg-purple-500/10 hover:bg-purple-500/20 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
+                  >
+                    <Play size={14} /> {t.watchDemo}
+                  </a>
+                )}
                 {projects[index].live && (
                   <a
                     href={projects[index].live}

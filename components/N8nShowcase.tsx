@@ -3,7 +3,7 @@
 import { n8nWorkflows } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { Zap, ExternalLink, Clock, Cpu, MessageSquare, Search, Mail, Bell } from "lucide-react";
+import { Zap, Clock, Cpu, MessageSquare, Search, Mail, Bell } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const icons: Record<string, React.ReactNode> = {
@@ -12,11 +12,18 @@ const icons: Record<string, React.ReactNode> = {
   "error-monitoring-dashboard": <Bell size={24} />,
 };
 
+const technologies = [
+  ["n8n", "OpenAI", "WhatsApp API", "Google Sheets"],
+  ["n8n", "REST APIs", "Data Pipelines", "Email Automation"],
+  ["n8n", "Slack API", "Telegram Bot", "Error Tracking"],
+];
+
 export default function N8nShowcase() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const { lang } = useLanguage();
   const t = translations[lang].n8n;
+  const workflowData = t.workflows;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,18 +51,18 @@ export default function N8nShowcase() {
         <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {n8nWorkflows.map((workflow, index) => (
+          {workflowData.map((workflow, index) => (
             <div
-              key={workflow.id}
+              key={index}
               className={`card card-hover bg-light-card dark:bg-dark-card border-light-border dark:border-dark-border group transition-all duration-700 delay-${(index + 1) * 150} ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             >
               <div className="flex items-start gap-4 mb-5">
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: `${workflow.technologies[0] === "n8n" ? "#6366f1" : "#10b981"}20` }}
+                  style={{ backgroundColor: `${technologies[index][0] === "n8n" ? "#6366f1" : "#10b981"}20` }}
                 >
                   <span className="text-accent">
-                    {icons[workflow.id] ?? <Cpu size={24} />}
+                    {icons[n8nWorkflows[index].id] ?? <Cpu size={24} />}
                   </span>
                 </div>
                 <div className="flex-1">
@@ -74,9 +81,9 @@ export default function N8nShowcase() {
 
               <div className="relative rounded-xl overflow-hidden mb-5 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] transition-shadow">
                 <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card border-2 border-light-border dark:border-dark-border rounded-xl p-8 min-h-[180px] flex flex-col items-center justify-center">
-                  {workflow.image ? (
+                  {n8nWorkflows[index].image ? (
                     <img
-                      src={workflow.image}
+                      src={n8nWorkflows[index].image}
                       alt={workflow.name}
                       className="w-full h-full object-cover rounded-xl"
                     />
@@ -127,7 +134,7 @@ export default function N8nShowcase() {
               </div>
 
               <div className="flex flex-wrap gap-2 mb-5">
-                {workflow.technologies.map((tech) => (
+                {technologies[index].map((tech) => (
                   <span
                     key={tech}
                     className="px-3 py-1 bg-light dark:bg-dark text-gray-600 dark:text-gray-400 text-xs rounded-lg border border-light-border dark:border-dark-border"
@@ -137,16 +144,7 @@ export default function N8nShowcase() {
                 ))}
               </div>
 
-              <a
-                href={workflow.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-accent text-sm font-medium hover:text-accent-light transition-colors group/link"
-              >
-                {t.viewWorkflow}
-                <ExternalLink size={14} className="group-hover/link:translate-x-0.5 transition-transform" />
-              </a>
-            </div>
+              </div>
           ))}
         </div>
       </div>
