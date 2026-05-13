@@ -64,9 +64,9 @@ export default function Hero() {
               href={profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 border border-light-border dark:border-dark-border text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-light-card dark:hover:bg-dark-card hover:border-accent/30 transition-all duration-200 flex items-center gap-2"
+              className="px-10 py-4 bg-accent/10 border-2 border-accent text-accent hover:bg-accent hover:text-white rounded-xl font-semibold transition-all duration-200 hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] flex items-center gap-2 text-lg"
             >
-              <Download size={18} />
+              <Download size={20} />
               {t.cta}
             </a>
           </div>

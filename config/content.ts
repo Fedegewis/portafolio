@@ -153,8 +153,14 @@ export const projects = [
     impact: "1000+ ofertas procesadas/mes | 80% tiempo reducido en búsqueda manual",
     description:
       "Plataforma de scraping y procesamiento de datos para recolectar ofertas laborales desde múltiples fuentes. Diseñé e implementé pipelines de datos en Python para normalización, procesamiento y almacenamiento de información, mejorando la disponibilidad, acceso y reutilización de los datos.",
+    technicalDetails: {
+      ipRotation: "Rotación de IPs con proxy pool para evitar bloqueos",
+      frequency: "Ejecución programada cada 6 horas via Cron + Docker",
+      errorHandling: "Retry logic con exponential backoff y alertas de fallos",
+      storage: "MySQL con índices optimizados para búsquedas rápidas",
+    },
     demo: null,
-    technologies: ["Python", "Web Scraping", "Data Pipelines", "MySQL", "REST APIs"],
+    technologies: ["Python", "Web Scraping", "Data Pipelines", "MySQL", "REST APIs", "Proxy Rotation", "Docker", "Cron"],
     github: null,
     live: null,
     image: null,
@@ -174,5 +180,4 @@ export const education = {
 export const languages = [
   { name: "Español", level: "Nativo" },
   { name: "Inglés", level: "Intermedio (B1/B2)" },
-  { name: "Francés", level: "Básico" },
 ];

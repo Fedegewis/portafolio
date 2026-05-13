@@ -5,6 +5,23 @@ export const metadata: Metadata = {
   title: "Federico Gewisgold — Backend & Automation Developer",
   description:
     "Software Developer specializing in backend development, process automation, data pipelines, and n8n workflows.",
+  keywords: [
+    "Automation Engineer",
+    "Backend Developer",
+    "Buenos Aires",
+    "Process Automation",
+    "n8n",
+    "Python",
+    "Data Pipelines",
+    "Web Scraping",
+    "OpenAI",
+  ],
+  openGraph: {
+    title: "Federico Gewisgold — Backend & Automation Developer",
+    description: "Software Developer specializing in backend development, process automation, data pipelines, and n8n workflows.",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({
@@ -13,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

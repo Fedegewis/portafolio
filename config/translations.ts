@@ -141,6 +141,7 @@ export const translations = {
       addImage: "Agregar imagen en /public/projects/",
       impact: "Impacto",
       watchDemo: "Ver demo",
+      technicalDetails: "Detalles Técnicos",
       items: [
         {
           name: "AI WhatsApp Assistant",
@@ -154,6 +155,12 @@ export const translations = {
           category: "Ingeniería de Datos / Python",
           impact: "1000+ ofertas procesadas/mes | 80% tiempo reducido en búsqueda manual",
           description: "Plataforma de scraping y procesamiento de datos para recolectar ofertas laborales desde múltiples fuentes. Diseñé e implementé pipelines de datos en Python para normalización, procesamiento y almacenamiento de información, mejorando la disponibilidad, acceso y reutilización de los datos.",
+          technicalDetails: {
+            ipRotation: "Rotación de IPs con proxy pool para evitar bloqueos",
+            frequency: "Ejecución programada cada 6 horas via Cron + Docker",
+            errorHandling: "Retry logic con exponential backoff y alertas de fallos",
+            storage: "MySQL con índices optimizados para búsquedas rápidas",
+          },
           demo: null,
         },
       ],
@@ -324,6 +331,7 @@ export const translations = {
       addImage: "Add image in /public/projects/",
       impact: "Impact",
       watchDemo: "Watch demo",
+      technicalDetails: "Technical Details",
       items: [
         {
           name: "AI WhatsApp Assistant",
@@ -337,6 +345,12 @@ export const translations = {
           category: "Data Engineering / Python",
           impact: "1000+ job offers processed/mo | 80% time reduced in manual search",
           description: "Scraping and data processing platform to collect job offers from multiple sources. Designed and implemented data pipelines in Python for normalization, processing, and storage of information, improving data availability, access, and reusability.",
+          technicalDetails: {
+            ipRotation: "IP rotation with proxy pool to avoid blocking",
+            frequency: "Scheduled execution every 6 hours via Cron + Docker",
+            errorHandling: "Retry logic with exponential backoff and failure alerts",
+            storage: "MySQL with optimized indexes for fast searches",
+          },
           demo: null,
         },
       ],

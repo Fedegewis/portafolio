@@ -108,6 +108,20 @@ export default function Projects() {
 
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{project.description}</p>
 
+              {projects[index].technicalDetails && (
+                <div className="mb-5 p-4 bg-light dark:bg-dark rounded-xl border border-light-border dark:border-dark-border">
+                  <h4 className="text-xs font-semibold text-gray-900 dark:text-white mb-3">{t.technicalDetails || "Technical Details"}</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {Object.entries(projects[index].technicalDetails as Record<string, string>).map(([key, value]) => (
+                      <div key={key} className="flex items-start gap-2">
+                        <span className="text-accent text-xs">•</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-400">{value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap gap-2 mb-6">
                 {projects[index].technologies.map((tech: string) => (
                   <span
