@@ -45,7 +45,7 @@ export const experience = [
   },
   {
     company: "Vivatia",
-    role: "Junior Developer",
+    role: "Backend Developer",
     period: "Sep 2021 — Dic 2023",
     description:
       "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins. Colaboración en equipo siguiendo metodología ágil.",

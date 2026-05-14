@@ -65,7 +65,7 @@ export const translations = {
         },
         {
           company: "Vivatia",
-          role: "Junior Developer",
+          role: "Backend Developer",
           period: "Sep 2021 — Dic 2023",
           description: "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins.",
           highlight: "Colaboración con equipos de QA para mejorar la estabilidad y rendimiento del software.",
@@ -255,7 +255,7 @@ export const translations = {
         },
         {
           company: "Vivatia",
-          role: "Junior Developer",
+          role: "Backend Developer",
           period: "Sep 2021 — Dec 2023",
           description: "Developed and maintained web applications using Java, Angular, and SQL. Designed and optimized SQL queries for efficient data processing. Participated in deployment processes using Git and CI/CD pipelines with Jenkins. Team collaboration following agile methodology.",
           highlight: "Collaboration with QA teams to improve software stability and performance.",
