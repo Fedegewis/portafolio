@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Providers from "@/components/Providers";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fedegewis.vercel.app"),
   title: "Federico Gewisgold — Backend & Automation Developer",
   description:
-    "Software Developer specializing in backend development, process automation, data pipelines, and n8n workflows.",
+    "Software Developer especializado en desarrollo backend, automatización de procesos, pipelines de datos y workflows con n8n. Buenos Aires, Argentina.",
   keywords: [
     "Automation Engineer",
     "Backend Developer",
@@ -19,9 +21,29 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Federico Gewisgold — Backend & Automation Developer",
-    description: "Software Developer specializing in backend development, process automation, data pipelines, and n8n workflows.",
+    description:
+      "Software Developer especializado en desarrollo backend, automatización de procesos, pipelines de datos y workflows con n8n.",
+    url: "https://fedegewis.vercel.app",
+    siteName: "Federico Gewisgold",
+    locale: "es_AR",
     type: "website",
-    locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Federico Gewisgold — Backend & Automation Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Federico Gewisgold — Backend & Automation Developer",
+    description:
+      "Software Developer especializado en desarrollo backend, automatización de procesos, pipelines de datos y workflows con n8n.",
+  },
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 
@@ -31,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

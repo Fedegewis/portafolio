@@ -59,7 +59,7 @@ export default function ProductivityStack() {
       <div ref={ref} className={`max-w-5xl mx-auto relative z-10 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
         <div className="text-center mb-12">
           <div className="flex items-center gap-3 mb-4 justify-center">
-            <span className="text-accent font-mono text-sm">03.5</span>
+            <span className="text-accent font-mono text-sm">04.</span>
             <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
           </div>
           <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>

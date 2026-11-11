@@ -16,7 +16,7 @@ export const translations = {
       cta: "Descargar CV",
       cta2: "Ver proyectos",
       getInTouch: "Contactarme",
-      quickIntro: "Ingeniero en Informática",
+      quickIntro: "Estudiante avanzado de Ingeniería en Informática (egreso dic. 2026)",
     },
     stats: {
       timeReduced: "Tiempo manual reducido",
@@ -67,7 +67,7 @@ export const translations = {
           company: "Vivatia",
           role: "Backend Developer",
           period: "Sep 2021 — Dic 2023",
-          description: "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins.",
+          description: "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins.",
           highlight: "Colaboración con equipos de QA para mejorar la estabilidad y rendimiento del software.",
         },
       ],
@@ -87,8 +87,8 @@ export const translations = {
       problem: "Problema",
       solution: "Solución",
       result: "Resultado",
-      screenshotPlaceholder: "Screenshot del workflow",
-      addScreenshot: "Agregar captura en /public/workflows/",
+      screenshotPlaceholder: "",
+      addScreenshot: "",
       workflows: [
         {
           name: "AI WhatsApp Assistant",
@@ -144,13 +144,6 @@ export const translations = {
       technicalDetails: "Detalles Técnicos",
       items: [
         {
-          name: "AI WhatsApp Assistant",
-          category: "Automatización / IA",
-          impact: "40% reducción en carga operativa | Tiempo de respuesta: de horas a segundos",
-          description: "Desarrollé un asistente conversacional con IA para automatizar la gestión de turnos y consultas vía WhatsApp. Diseñé e implementé integraciones con APIs externas, Google Sheets mediante n8n y OpenAI, optimizando tiempos de respuesta y reduciendo tareas manuales en procesos de atención.",
-          demo: "/projects/whatsapp-demo.mp4",
-        },
-        {
           name: "Job Scraping & Data Pipeline Platform",
           category: "Ingeniería de Datos / Python",
           impact: "1000+ ofertas procesadas/mes | 80% tiempo reducido en búsqueda manual",
@@ -161,6 +154,13 @@ export const translations = {
             errorHandling: "Retry logic con exponential backoff y alertas de fallos",
             storage: "MySQL con índices optimizados para búsquedas rápidas",
           },
+          demo: null,
+        },
+        {
+          name: "MenteActiva",
+          category: "Proyecto Final / Ingeniería",
+          impact: null,
+          description: "Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
           demo: null,
         },
       ],
@@ -206,7 +206,7 @@ export const translations = {
       cta: "Download CV",
       cta2: "View Projects",
       getInTouch: "Get in touch",
-      quickIntro: "Computer Engineer",
+      quickIntro: "Advanced Computer Engineering student (graduating Dec 2026)",
     },
     stats: {
       timeReduced: "Manual time reduced",
@@ -277,8 +277,8 @@ export const translations = {
       problem: "Problem",
       solution: "Solution",
       result: "Result",
-      screenshotPlaceholder: "Workflow screenshot",
-      addScreenshot: "Add screenshot in /public/workflows/",
+      screenshotPlaceholder: "",
+      addScreenshot: "",
       workflows: [
         {
           name: "AI WhatsApp Assistant",
@@ -334,13 +334,6 @@ export const translations = {
       technicalDetails: "Technical Details",
       items: [
         {
-          name: "AI WhatsApp Assistant",
-          category: "Automation / AI",
-          impact: "40% operational load reduction | Response time: from hours to seconds",
-          description: "Developed an AI-powered conversational assistant to automate appointment scheduling and inquiries via WhatsApp. Designed and implemented integrations with external APIs, Google Sheets via n8n, and OpenAI, optimizing response times and reducing manual tasks in customer service processes.",
-          demo: "/projects/whatsapp-demo.mp4",
-        },
-        {
           name: "Job Scraping & Data Pipeline Platform",
           category: "Data Engineering / Python",
           impact: "1000+ job offers processed/mo | 80% time reduced in manual search",
@@ -351,6 +344,13 @@ export const translations = {
             errorHandling: "Retry logic with exponential backoff and failure alerts",
             storage: "MySQL with optimized indexes for fast searches",
           },
+          demo: null,
+        },
+        {
+          name: "MenteActiva",
+          category: "Final Project / Engineering",
+          impact: null,
+          description: "Computer Engineering final project at UADE, developed together with Florencia Chao.",
           demo: null,
         },
       ],

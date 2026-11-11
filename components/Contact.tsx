@@ -34,7 +34,7 @@ export default function Contact() {
       <div ref={ref} className={`max-w-4xl mx-auto relative z-10 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
         <div className="text-center mb-16">
           <div className="flex items-center gap-3 mb-4 justify-center">
-            <span className="text-accent font-mono text-sm">06.</span>
+            <span className="text-accent font-mono text-sm">07.</span>
             <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
           </div>
           <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
@@ -63,7 +63,7 @@ export default function Contact() {
                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                   <Phone size={18} className="text-accent" />
                 </div>
-                <span>{profile.phone}</span>
+                <span>+54 11 6432-9613</span>
               </a>
               <div className="flex items-center gap-4 text-gray-600 dark:text-gray-400">
                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">

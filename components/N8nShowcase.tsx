@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { n8nWorkflows } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { Zap, Clock, Cpu, MessageSquare, Search, Mail, Bell } from "lucide-react";
+import { Cpu, MessageSquare, Search, Bell } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const icons: Record<string, React.ReactNode> = {
@@ -45,7 +46,7 @@ export default function N8nShowcase() {
 
       <div ref={ref} className={`max-w-5xl mx-auto relative z-10 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-accent font-mono text-sm">04.</span>
+          <span className="text-accent font-mono text-sm">05.</span>
           <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
         </div>
         <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
@@ -79,33 +80,22 @@ export default function N8nShowcase() {
                 </div>
               </div>
 
-              <div className="relative rounded-xl overflow-hidden mb-5 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] transition-shadow">
-                <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card border-2 border-light-border dark:border-dark-border rounded-xl p-8 min-h-[180px] flex flex-col items-center justify-center">
-                  {n8nWorkflows[index].image ? (
-                    <img
+              {n8nWorkflows[index].image && (
+                <div className="relative rounded-xl overflow-hidden mb-5 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] transition-shadow">
+                  <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card border-2 border-light-border dark:border-dark-border rounded-xl overflow-hidden">
+                    <Image
                       src={n8nWorkflows[index].image}
-                      alt={workflow.name}
-                      className="w-full h-full object-cover rounded-xl"
+                      alt={`Workflow: ${workflow.name}`}
+                      width={600}
+                      height={340}
+                      className="w-full h-auto object-cover"
                     />
-                  ) : (
-                    <div className="text-center">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center">
-                        <Zap className="text-accent" size={28} />
-                      </div>
-                      <p className="text-gray-500 dark:text-gray-500 text-sm max-w-xs">
-                        {t.screenshotPlaceholder}
-                      </p>
-                      <p className="text-gray-400 dark:text-gray-600 text-xs mt-1">
-                        {t.addScreenshot}
-                      </p>
-                    </div>
-                  )}
+                  </div>
+                  <div className="absolute top-3 right-3 px-2 py-1 bg-light/80 dark:bg-dark/80 backdrop-blur-sm rounded-lg text-xs text-gray-500 dark:text-gray-400">
+                    n8n workflow
+                  </div>
                 </div>
-
-                <div className="absolute top-3 right-3 px-2 py-1 bg-light/80 dark:bg-dark/80 backdrop-blur-sm rounded-lg text-xs text-gray-500 dark:text-gray-400">
-                  n8n workflow
-                </div>
-              </div>
+              )}
 
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{workflow.description}</p>
 
@@ -124,14 +114,18 @@ export default function N8nShowcase() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-5">
-                {workflow.metrics.map((metric, i) => (
-                  <div key={i} className="bg-light dark:bg-dark rounded-xl p-3 text-center border border-light-border dark:border-dark-border">
-                    <div className="text-xl font-bold text-gray-900 dark:text-white">{metric.value}</div>
-                    <div className="text-xs text-gray-500 dark:text-gray-500">{metric.label}</div>
-                  </div>
-                ))}
-              </div>
+              {workflow.metrics.some((m) => m.value && m.value !== "—") && (
+                <div className="grid grid-cols-2 gap-3 mb-5">
+                  {workflow.metrics
+                    .filter((m) => m.value && m.value !== "—")
+                    .map((metric, i) => (
+                      <div key={i} className="bg-light dark:bg-dark rounded-xl p-3 text-center border border-light-border dark:border-dark-border">
+                        <div className="text-xl font-bold text-gray-900 dark:text-white">{metric.value}</div>
+                        <div className="text-xs text-gray-500 dark:text-gray-500">{metric.label}</div>
+                      </div>
+                    ))}
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-2 mb-5">
                 {technologies[index].map((tech) => (

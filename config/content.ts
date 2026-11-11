@@ -1,11 +1,12 @@
 export const profile = {
   name: "Federico Gewisgold",
-  title: "Ingeniero en Informática | Especialista en Automatización de Procesos & Backend Developer",
-  titleEs: "Ingeniero en Informática | Especialista en Automatización de Procesos & Backend Developer",
+  // TODO: cambiar a "Ingeniero en Informática" cuando se reciba (dic 2026)
+  title: "Estudiante avanzado de Ing. en Informática | Automatización de Procesos & Backend Developer",
+  titleEs: "Estudiante avanzado de Ing. en Informática | Automatización de Procesos & Backend Developer",
   tagline: "Transforming complex processes into automated, scalable solutions.",
   location: "Buenos Aires, Argentina",
   email: "fedegewis@gmail.com",
-  phone: "+54 11 6432 9613",
+  phone: "+541164329613",
   linkedin: "https://www.linkedin.com/in/federico-gewisgold-8729b5187",
   github: "https://github.com/Fedegewis",
   n8n: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
@@ -48,7 +49,7 @@ export const experience = [
     role: "Backend Developer",
     period: "Sep 2021 — Dic 2023",
     description:
-      "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins. Colaboración en equipo siguiendo metodología ágil.",
+      "Desarrollé y mantuve aplicaciones web utilizando Java, Angular y SQL. Diseñé y optimicé consultas SQL para procesamiento eficiente de datos. Participé en procesos de despliegue utilizando Git y pipelines CI/CD con Jenkins.",
     highlight: "Colaboración con equipos de QA para mejorar la estabilidad y rendimiento del software.",
     technologies: ["Java", "Angular", "SQL", "Git", "Jenkins", "CI/CD", "Metodología Ágil"],
     color: "#10b981",
@@ -131,22 +132,6 @@ export const n8nWorkflows = [
 
 export const projects = [
   {
-    id: "whatsapp-ai-assistant",
-    name: "AI WhatsApp Assistant",
-    category: "Automation / AI",
-    impact: "40% reducción en carga operativa | Tiempo de respuesta: de horas a segundos",
-    description:
-      "Desarrollé un asistente conversacional con IA para automatizar la gestión de turnos y consultas vía WhatsApp. Diseñé e implementé integraciones con APIs externas, Google Sheets mediante n8n y OpenAI, optimizando tiempos de respuesta y reduciendo tareas manuales en procesos de atención.",
-    demo: null,
-    technologies: ["n8n", "OpenAI", "WhatsApp API", "Google Sheets", "JavaScript"],
-    github: null,
-    live: null,
-    image: null,
-    highlight: true,
-    accentColor: "#6366f1",
-    emoji: "💬",
-  },
-  {
     id: "job-scraping",
     name: "Job Scraping & Data Pipeline Platform",
     category: "Data Engineering / Python",
@@ -159,7 +144,9 @@ export const projects = [
       errorHandling: "Retry logic con exponential backoff y alertas de fallos",
       storage: "MySQL con índices optimizados para búsquedas rápidas",
     },
-    demo: null,
+    repoUrl: null,
+    demoUrl: null,
+    videoUrl: null,
     technologies: ["Python", "Web Scraping", "Data Pipelines", "MySQL", "REST APIs", "Proxy Rotation", "Docker", "Cron"],
     github: null,
     live: null,
@@ -167,6 +154,27 @@ export const projects = [
     highlight: true,
     accentColor: "#10b981",
     emoji: "📊",
+  },
+  {
+    id: "menteactiva",
+    name: "MenteActiva",
+    category: "Proyecto Final / Ingeniería",
+    // TODO: pedir descripción real a Federico
+    impact: null,
+    description:
+      "Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
+    technicalDetails: null,
+    // TODO: pedir repoUrl, demoUrl, videoUrl a Federico
+    repoUrl: null,
+    demoUrl: null,
+    videoUrl: null,
+    technologies: [],
+    github: null,
+    live: null,
+    image: null,
+    highlight: true,
+    accentColor: "#f59e0b",
+    emoji: "🧠",
   },
 ];
 

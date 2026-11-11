@@ -64,13 +64,14 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          <LanguageToggle />
+          {/* LanguageToggle hidden until i18n is complete */}
           <ThemeToggle />
           <a
             href="https://github.com/Fedegewis"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            aria-label="GitHub"
           >
             <Github size={18} />
           </a>
@@ -79,6 +80,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            aria-label="LinkedIn"
           >
             <Linkedin size={18} />
           </a>

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { projects } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { ExternalLink, Github, Play } from "lucide-react";
+import { ExternalLink, Github, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function Projects() {
@@ -31,7 +32,7 @@ export default function Projects() {
     <section id="projects" className="section-padding">
       <div ref={ref} className={`max-w-5xl mx-auto transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-accent font-mono text-sm">05.</span>
+          <span className="text-accent font-mono text-sm">06.</span>
           <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
         </div>
         <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
@@ -82,29 +83,17 @@ export default function Projects() {
                 </div>
               )}
 
-              <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card rounded-xl border border-light-border dark:border-dark-border overflow-hidden mb-6 min-h-[200px] flex items-center justify-center relative">
-                {projects[index].image ? (
-                  <img
+              {projects[index].image && (
+                <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card rounded-xl border border-light-border dark:border-dark-border overflow-hidden mb-6">
+                  <Image
                     src={projects[index].image}
-                    alt={project.name}
-                    className="w-full h-full object-cover"
+                    alt={`Proyecto: ${project.name}`}
+                    width={600}
+                    height={340}
+                    className="w-full h-auto object-cover"
                   />
-                ) : (
-                  <div
-                    className="absolute inset-0 opacity-10"
-                    style={{
-                      backgroundImage: `radial-gradient(circle at 50% 50%, ${projects[index].accentColor}40, transparent 70%)`,
-                    }}
-                  />
-                )}
-                {!projects[index].image && (
-                  <div className="text-center relative z-10">
-                    <div className="text-5xl mb-3">{projects[index].emoji}</div>
-                    <p className="text-gray-500 dark:text-gray-500 text-sm">{t.previewImage}</p>
-                    <p className="text-gray-400 dark:text-gray-600 text-xs mt-1">{t.addImage}</p>
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
 
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{project.description}</p>
 
@@ -133,15 +122,35 @@ export default function Projects() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-4">
-                {projects[index].demo && (
+              <div className="flex flex-wrap items-center gap-3">
+                {projects[index].demoUrl && (
                   <a
-                    href={projects[index].demo}
+                    href={projects[index].demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-white bg-accent hover:bg-accent-light px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+                  >
+                    <ExternalLink size={14} /> Demo
+                  </a>
+                )}
+                {projects[index].videoUrl && (
+                  <a
+                    href={projects[index].videoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 border border-purple-500/30 hover:border-purple-500/50 bg-purple-500/10 hover:bg-purple-500/20 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
                   >
-                    <Play size={14} /> {t.watchDemo}
+                    <Video size={14} /> Video
+                  </a>
+                )}
+                {(projects[index].repoUrl || projects[index].github) && (
+                  <a
+                    href={projects[index].repoUrl || projects[index].github!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-light-border dark:border-dark-border hover:border-accent/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
+                  >
+                    <Github size={14} /> {t.viewSource}
                   </a>
                 )}
                 {projects[index].live && (
@@ -152,16 +161,6 @@ export default function Projects() {
                     className="inline-flex items-center gap-2 text-white bg-accent hover:bg-accent-light px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
                   >
                     {t.viewLive} <ExternalLink size={14} />
-                  </a>
-                )}
-                {projects[index].github && (
-                  <a
-                    href={projects[index].github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-light-border dark:border-dark-border hover:border-accent/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
-                  >
-                    <Github size={14} /> {t.viewSource}
                   </a>
                 )}
               </div>
