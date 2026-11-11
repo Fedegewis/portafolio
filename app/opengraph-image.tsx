@@ -16,8 +16,9 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0a0a0f 0%, #111118 50%, #0a0a0f 100%)",
+          background: "linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 40%, #16162a 100%)",
           fontFamily: "Inter, system-ui, sans-serif",
+          padding: "60px 80px",
         }}
       >
         <div
@@ -28,7 +29,7 @@ export default async function Image() {
             right: 0,
             bottom: 0,
             background:
-              "radial-gradient(circle at 30% 50%, rgba(99,102,241,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(139,92,246,0.1) 0%, transparent 50%)",
+              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%)",
             display: "flex",
           }}
         />
@@ -43,34 +44,34 @@ export default async function Image() {
         >
           <div
             style={{
-              fontSize: 28,
-              fontWeight: 700,
-              background: "linear-gradient(to right, #6366f1, #a78bfa)",
-              backgroundClip: "text",
-              color: "transparent",
-              marginBottom: 16,
+              fontSize: 48,
+              fontWeight: 800,
+              color: "#818cf8",
+              marginBottom: 20,
               display: "flex",
+              letterSpacing: "4px",
             }}
           >
             FG
           </div>
           <h1
             style={{
-              fontSize: 56,
+              fontSize: 72,
               fontWeight: 800,
               color: "#ffffff",
-              marginBottom: 8,
+              marginBottom: 12,
               display: "flex",
+              letterSpacing: "-1px",
             }}
           >
             Federico Gewisgold
           </h1>
           <p
             style={{
-              fontSize: 28,
-              color: "#818cf8",
-              fontWeight: 500,
-              marginBottom: 24,
+              fontSize: 34,
+              color: "#a5b4fc",
+              fontWeight: 600,
+              marginBottom: 40,
               display: "flex",
             }}
           >
@@ -79,7 +80,7 @@ export default async function Image() {
           <div
             style={{
               display: "flex",
-              gap: 12,
+              gap: 16,
               alignItems: "center",
             }}
           >
@@ -88,11 +89,13 @@ export default async function Image() {
                 <span
                   key={tech}
                   style={{
-                    padding: "8px 16px",
-                    borderRadius: 8,
-                    border: "1px solid rgba(99,102,241,0.3)",
-                    color: "#9ca3af",
-                    fontSize: 16,
+                    padding: "10px 24px",
+                    borderRadius: 12,
+                    border: "2px solid rgba(99,102,241,0.4)",
+                    background: "rgba(99,102,241,0.08)",
+                    color: "#c4b5fd",
+                    fontSize: 22,
+                    fontWeight: 500,
                     display: "flex",
                   }}
                 >
@@ -105,16 +108,16 @@ export default async function Image() {
         <div
           style={{
             position: "absolute",
-            bottom: 32,
+            bottom: 40,
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            gap: 12,
             color: "#6b7280",
-            fontSize: 16,
+            fontSize: 20,
           }}
         >
-          <span>fedegewis.vercel.app</span>
-          <span style={{ color: "#4b5563" }}>|</span>
+          <span style={{ color: "#9ca3af" }}>fedegewis.vercel.app</span>
+          <span style={{ color: "#4b5563" }}>·</span>
           <span>Buenos Aires, Argentina</span>
         </div>
       </div>
