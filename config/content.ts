@@ -159,16 +159,14 @@ export const projects = [
     id: "menteactiva",
     name: "MenteActiva",
     category: "Proyecto Final / Ingeniería",
-    // TODO: pedir descripción real a Federico
-    impact: null,
+    impact: "SUS 84.5/100 (Grado A) con 30 usuarios reales | WCAG 2.2 AA | IA adaptativa <200 ms",
     description:
-      "Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
+      "Plataforma web gamificada de estimulación y seguimiento cognitivo adaptativo para adultos mayores (+60). Simula actividades avanzadas de la vida diaria con dificultad adaptativa mediante IA local (Ollama + Llama 3), cumpliendo WCAG 2.2 AA y la Ley 25.326 de Protección de Datos Personales. Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
     technicalDetails: null,
-    // TODO: pedir repoUrl, demoUrl, videoUrl a Federico
     repoUrl: null,
     demoUrl: null,
     videoUrl: null,
-    technologies: [],
+    technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Knex", "JWT", "Ollama", "REST API"],
     github: null,
     live: null,
     image: null,

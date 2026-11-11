@@ -159,8 +159,8 @@ export const translations = {
         {
           name: "MenteActiva",
           category: "Proyecto Final / Ingeniería",
-          impact: null,
-          description: "Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
+          impact: "SUS 84.5/100 (Grado A) con 30 usuarios reales | WCAG 2.2 AA | IA adaptativa <200 ms",
+          description: "Plataforma web gamificada de estimulación y seguimiento cognitivo adaptativo para adultos mayores (+60). Simula actividades avanzadas de la vida diaria con dificultad adaptativa mediante IA local (Ollama + Llama 3), cumpliendo WCAG 2.2 AA y la Ley 25.326 de Protección de Datos Personales. Proyecto final de Ingeniería en Informática en UADE, desarrollado junto con Florencia Chao.",
           demo: null,
         },
       ],
@@ -349,8 +349,8 @@ export const translations = {
         {
           name: "MenteActiva",
           category: "Final Project / Engineering",
-          impact: null,
-          description: "Computer Engineering final project at UADE, developed together with Florencia Chao.",
+          impact: "SUS 84.5/100 (Grade A) with 30 real users | WCAG 2.2 AA | Adaptive AI <200 ms",
+          description: "Gamified web platform for adaptive cognitive stimulation and monitoring for older adults (60+). Simulates advanced activities of daily living with AI-driven adaptive difficulty (Ollama + Llama 3), meeting WCAG 2.2 AA and Argentina's Data Protection Law (25.326). Computer Engineering final project at UADE, developed together with Florencia Chao.",
           demo: null,
         },
       ],
