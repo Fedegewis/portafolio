@@ -64,7 +64,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          {/* LanguageToggle hidden until i18n is complete */}
+          <LanguageToggle />
           <ThemeToggle />
           <a
             href="https://github.com/Fedegewis"
@@ -110,6 +110,9 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <div className="px-6 pb-4 flex items-center gap-3">
+            <LanguageToggle />
+          </div>
         </div>
       )}
     </header>
