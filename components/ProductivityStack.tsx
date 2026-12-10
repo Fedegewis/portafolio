@@ -2,98 +2,71 @@
 
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { useEffect, useRef, useState } from "react";
-import { Server, Workflow, Activity, Container, Cloud, Zap, Shield, Database, Globe } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Workflow, Activity, Container, Cloud } from "lucide-react";
+import SectionHeader from "./ui/SectionHeader";
 
 const toolCategories = [
   {
     icon: Cloud,
     categoryKey: "infrastructure" as const,
-    color: "#f97316",
     tools: ["AWS", "VPS", "EC2", "S3", "RDS", "Lambda"],
   },
   {
     icon: Workflow,
     categoryKey: "orchestration" as const,
-    color: "#6366f1",
     tools: ["n8n", "Pipelines", "Webhooks", "Cron Jobs", "Message Queues"],
   },
   {
     icon: Activity,
     categoryKey: "monitoring" as const,
-    color: "#10b981",
     tools: ["Error Tracking", "Slack Alerts", "Telegram Bots", "Log Monitoring", "Health Checks"],
   },
   {
     icon: Container,
     categoryKey: "devops" as const,
-    color: "#8b5cf6",
     tools: ["Docker", "CI/CD", "Jenkins", "Git", "Vercel", "GitHub Actions"],
   },
 ];
 
 export default function ProductivityStack() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const { ref, isVisible } = useScrollAnimation();
   const { lang } = useLanguage();
   const t = translations[lang].productivity;
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="productivity" className="section-padding bg-light/50 dark:bg-dark/50 relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-10" />
+    <section id="productivity" ref={ref} className="section-padding">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader index="04" title={t.title} subtitle={t.subtitle} />
 
-      <div ref={ref} className={`max-w-5xl mx-auto relative z-10 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
-        <div className="text-center mb-12">
-          <div className="flex items-center gap-3 mb-4 justify-center">
-            <span className="text-accent font-mono text-sm">04.</span>
-            <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
-          </div>
-          <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mt-4">
-            {t.description}
-          </p>
-        </div>
+        <p className="mb-12 max-w-2xl text-lg text-gray-600 dark:text-gray-400">{t.description}</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Bento grid: 1px gaps over a border-colored background draw the dividers */}
+        <div className="grid overflow-hidden rounded-3xl border border-light-border dark:border-white/10 bg-light-border dark:bg-white/10 gap-px md:grid-cols-2">
           {toolCategories.map((category, index) => {
-            const IconComponent = category.icon;
+            const Icon = category.icon;
             return (
               <div
                 key={category.categoryKey}
-                className={`card card-hover bg-light-card dark:bg-dark-card border-light-border dark:border-dark-border transition-all duration-700 delay-${(index + 1) * 100} ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+                className={`group relative bg-light-card dark:bg-ink p-8 md:p-10 transition-all duration-700 hover:bg-light dark:hover:bg-ink-soft ${
+                  isVisible ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="flex items-center gap-3 mb-5">
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${category.color}20` }}
-                  >
-                    <IconComponent size={24} style={{ color: category.color }} />
+                <div className="mb-8 flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/30 text-accent-strong transition-colors duration-300 group-hover:bg-accent group-hover:text-ink">
+                    <Icon size={20} />
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    {t[category.categoryKey]}
-                  </h3>
+                  <span className="font-display text-5xl leading-none text-gray-200 dark:text-white/10">
+                    0{index + 1}
+                  </span>
                 </div>
-
+                <h3 className="mb-5 font-display text-3xl uppercase tracking-wide text-gray-900 dark:text-bone">
+                  {t[category.categoryKey]}
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {category.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-3 py-1.5 bg-light dark:bg-dark text-gray-600 dark:text-gray-400 text-sm rounded-lg border border-light-border dark:border-dark-border"
-                    >
+                    <span key={tool} className="tag">
                       {tool}
                     </span>
                   ))}

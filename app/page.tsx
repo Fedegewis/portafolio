@@ -12,7 +12,7 @@ import FloatingContact from "@/components/FloatingContact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-light dark:bg-dark text-gray-900 dark:text-gray-100">
+    <main className="min-h-screen overflow-x-clip bg-light dark:bg-dark text-gray-900 dark:text-gray-100">
       <Navbar />
       <Hero />
       <About />

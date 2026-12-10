@@ -4,13 +4,14 @@ import Image from "next/image";
 import { n8nWorkflows } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { Cpu, MessageSquare, Search, Bell } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Cpu, MessageSquare, Search, Bell, ArrowRight } from "lucide-react";
+import SectionHeader from "./ui/SectionHeader";
 
 const icons: Record<string, React.ReactNode> = {
-  "whatsapp-ai-assistant": <MessageSquare size={24} />,
-  "client-search-proposals": <Search size={24} />,
-  "error-monitoring-dashboard": <Bell size={24} />,
+  "whatsapp-ai-assistant": <MessageSquare size={20} />,
+  "client-search-proposals": <Search size={20} />,
+  "error-monitoring-dashboard": <Bell size={20} />,
 };
 
 const technologies = [
@@ -20,126 +21,107 @@ const technologies = [
 ];
 
 export default function N8nShowcase() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const { ref, isVisible } = useScrollAnimation();
   const { lang } = useLanguage();
   const t = translations[lang].n8n;
   const workflowData = t.workflows;
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="n8n" className="section-padding bg-light/50 dark:bg-dark/50 relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-20" />
+    <section id="n8n" ref={ref} className="section-padding relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 top-1/3 h-[60vh] w-[60vh] rounded-full bg-accent/10 blur-[160px]"
+      />
 
-      <div ref={ref} className={`max-w-5xl mx-auto relative z-10 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-accent font-mono text-sm">05.</span>
-          <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
-        </div>
-        <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
+      <div className="relative mx-auto max-w-6xl">
+        <SectionHeader index="05" title={t.title} subtitle={t.subtitle} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {workflowData.map((workflow, index) => (
-            <div
-              key={index}
-              className={`card card-hover bg-light-card dark:bg-dark-card border-light-border dark:border-dark-border group transition-all duration-700 delay-${(index + 1) * 150} ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-            >
-              <div className="flex items-start gap-4 mb-5">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: `${technologies[index][0] === "n8n" ? "#6366f1" : "#10b981"}20` }}
-                >
-                  <span className="text-accent">
-                    {icons[n8nWorkflows[index].id] ?? <Cpu size={24} />}
-                  </span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-accent transition-colors">
-                      {workflow.name}
-                    </h3>
-                    <div className="flex items-center gap-1.5 text-xs">
-                      <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                      <span className="text-gray-500 dark:text-gray-500">{t.active}</span>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {workflowData.map((workflow, index) => {
+            const steps = [
+              { label: t.problem, text: workflow.problem, tone: "text-gray-500" },
+              { label: t.solution, text: workflow.solution, tone: "text-amber-700 dark:text-ember-soft" },
+              { label: t.result, text: workflow.result, tone: "text-accent-strong" },
+            ];
+            const metrics = workflow.metrics.filter((m) => m.value && m.value !== "—");
+
+            return (
+              <article
+                key={index}
+                className={`card card-hover group flex flex-col transition-all duration-700 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+                style={{ transitionDelay: `${index * 150}ms` }}
+              >
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/30 text-accent-strong transition-colors group-hover:bg-accent group-hover:text-ink">
+                      {icons[n8nWorkflows[index].id] ?? <Cpu size={20} />}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 dark:text-bone">{workflow.name}</h3>
+                      <p className="text-sm text-gray-500">{workflow.subtitle}</p>
                     </div>
                   </div>
-                  <p className="text-gray-500 dark:text-gray-500 text-sm mt-1">{workflow.subtitle}</p>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-light-border dark:border-white/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-gray-500">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+                    {t.active}
+                  </span>
                 </div>
-              </div>
 
-              {n8nWorkflows[index].image && (
-                <div className="relative rounded-xl overflow-hidden mb-5 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] transition-shadow">
-                  <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card border-2 border-light-border dark:border-dark-border rounded-xl overflow-hidden">
+                {n8nWorkflows[index].image && (
+                  <div className="relative mb-6 overflow-hidden rounded-2xl border border-light-border dark:border-white/10">
                     <Image
                       src={n8nWorkflows[index].image}
                       alt={`Workflow: ${workflow.name}`}
                       width={600}
                       height={340}
-                      className="w-full h-auto object-cover"
+                      className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
+                    <span className="absolute right-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] uppercase tracking-wider text-bone backdrop-blur-sm">
+                      n8n workflow
+                    </span>
                   </div>
-                  <div className="absolute top-3 right-3 px-2 py-1 bg-light/80 dark:bg-dark/80 backdrop-blur-sm rounded-lg text-xs text-gray-500 dark:text-gray-400">
-                    n8n workflow
-                  </div>
-                </div>
-              )}
+                )}
 
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{workflow.description}</p>
+                <p className="mb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                  {workflow.description}
+                </p>
 
-              <div className="space-y-3 mb-5">
-                <div className="flex items-start gap-2">
-                  <span className="px-2 py-0.5 text-xs font-medium rounded bg-red-500/10 text-red-500 border border-red-500/20">{t.problem}</span>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">{workflow.problem}</p>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="px-2 py-0.5 text-xs font-medium rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">{t.solution}</span>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">{workflow.solution}</p>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="px-2 py-0.5 text-xs font-medium rounded bg-green-500/10 text-green-500 border border-green-500/20">{t.result}</span>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">{workflow.result}</p>
-                </div>
-              </div>
+                {/* Problem → Solution → Result */}
+                <ol className="mb-6 space-y-3">
+                  {steps.map((step, i) => (
+                    <li key={step.label} className="flex gap-3">
+                      <span className={`eyebrow w-20 shrink-0 pt-0.5 ${step.tone}`}>{step.label}</span>
+                      {i > 0 && <ArrowRight size={12} className="mt-1 hidden shrink-0 text-gray-400" />}
+                      <p className="text-sm text-gray-700 dark:text-gray-300">{step.text}</p>
+                    </li>
+                  ))}
+                </ol>
 
-              {workflow.metrics.some((m) => m.value && m.value !== "—") && (
-                <div className="grid grid-cols-2 gap-3 mb-5">
-                  {workflow.metrics
-                    .filter((m) => m.value && m.value !== "—")
-                    .map((metric, i) => (
-                      <div key={i} className="bg-light dark:bg-dark rounded-xl p-3 text-center border border-light-border dark:border-dark-border">
-                        <div className="text-xl font-bold text-gray-900 dark:text-white">{metric.value}</div>
-                        <div className="text-xs text-gray-500 dark:text-gray-500">{metric.label}</div>
+                {metrics.length > 0 && (
+                  <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-light-border dark:border-white/10 bg-light-border dark:bg-white/10">
+                    {metrics.map((metric, i) => (
+                      <div key={i} className="bg-light-card dark:bg-dark-card p-4">
+                        <div className="font-display text-4xl leading-none text-gray-900 dark:text-bone">
+                          {metric.value}
+                        </div>
+                        <div className="mt-1 text-xs text-gray-500">{metric.label}</div>
                       </div>
                     ))}
+                  </div>
+                )}
+
+                <div className="mt-auto flex flex-wrap gap-2">
+                  {technologies[index].map((tech) => (
+                    <span key={tech} className="tag">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              )}
-
-              <div className="flex flex-wrap gap-2 mb-5">
-                {technologies[index].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 bg-light dark:bg-dark text-gray-600 dark:text-gray-400 text-xs rounded-lg border border-light-border dark:border-dark-border"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

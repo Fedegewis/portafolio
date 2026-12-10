@@ -2,16 +2,35 @@
 
 import { useLanguage } from "@/hooks/useLanguage";
 
-export default function LanguageToggle() {
+/** Segmented ES / EN switch. `onDark` forces light-on-dark colors (e.g. over the hero). */
+export default function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
   const { lang, setLang } = useLanguage();
 
+  const frame = onDark
+    ? "border-white/15 bg-white/[0.04]"
+    : "border-light-border dark:border-white/15 bg-white/60 dark:bg-white/[0.04]";
+  const idle = onDark
+    ? "text-bone/60 hover:text-bone"
+    : "text-gray-500 dark:text-bone/60 hover:text-gray-900 dark:hover:text-bone";
+
   return (
-    <button
-      onClick={() => setLang(lang === "es" ? "en" : "es")}
-      className="px-3 py-1 text-xs font-medium rounded-lg border border-light-border dark:border-dark-border text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-accent/30 transition-all duration-200"
-      aria-label="Toggle language"
+    <div
+      className={`inline-flex items-center rounded-full border p-1 backdrop-blur-md ${frame}`}
+      role="group"
+      aria-label="Language"
     >
-      {lang === "es" ? "EN" : "ES"}
-    </button>
+      {(["es", "en"] as const).map((code) => (
+        <button
+          key={code}
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors duration-200 ${
+            lang === code ? "bg-bone text-ink" : idle
+          }`}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
   );
 }

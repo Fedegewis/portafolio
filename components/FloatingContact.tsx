@@ -3,26 +3,29 @@
 import { profile } from "@/config/content";
 import { MessageCircle, Linkedin } from "lucide-react";
 
+const base =
+  "group flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-ink/80 text-bone shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-ink";
+
 export default function FloatingContact() {
   return (
-    <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
       <a
         href={profile.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110"
+        className={base}
         aria-label="LinkedIn"
       >
-        <Linkedin size={20} />
+        <Linkedin size={19} />
       </a>
       <a
         href={`https://wa.me/${profile.phone.replace(/\s/g, "")}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110"
+        className={base}
         aria-label="WhatsApp"
       >
-        <MessageCircle size={20} />
+        <MessageCircle size={19} />
       </a>
     </div>
   );
