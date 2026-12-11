@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section id="projects" ref={ref} className="section-padding">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="06" title={t.title} subtitle={t.subtitle} />
+        <SectionHeader index="04" title={t.title} subtitle={t.subtitle} />
 
         <div className="space-y-6">
           {projectItems.map((project: any, index: number) => {

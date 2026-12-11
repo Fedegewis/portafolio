@@ -6,7 +6,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import SectionHeader from "./ui/SectionHeader";
 
-const marqueeItems = [...skills.languages, ...skills.frameworks, ...skills.tools];
+const marqueeItems = [...skills.languages, ...skills.automation, ...skills.devops];
 
 export default function Skills() {
   const { ref, isVisible } = useScrollAnimation();
@@ -16,8 +16,9 @@ export default function Skills() {
   const categories = [
     { label: t.languages, items: skills.languages },
     { label: t.frameworks, items: skills.frameworks },
-    { label: t.tools, items: skills.tools },
-    { label: t.concepts, items: skills.concepts },
+    { label: t.automation, items: skills.automation },
+    { label: t.data, items: skills.data },
+    { label: t.devops, items: skills.devops },
   ];
 
   return (
@@ -46,7 +47,7 @@ export default function Skills() {
 
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <SectionHeader
-          index="03"
+          index="05"
           title={t.title}
           subtitle={lang === "es" ? "Tecnologías y herramientas que domino" : "Technologies and tools I master"}
         />

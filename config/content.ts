@@ -13,11 +13,12 @@ export const profile = {
   cvUrl: "/Federico_Gewisgold_CV.pdf",
 };
 
+// Labels live in translations.stats (years, timeReduced, degree), in this order
 export const heroStats = [
-  { value: "40–60%", label: "Tiempo manual reducido" },
-  { value: "3+", label: "APIs integradas" },
-  { value: "1000+", label: "Datos procesados/mes" },
-];
+  { value: "4+", key: "years" },
+  { value: "40–60%", key: "timeReduced" },
+  { value: "UADE", key: "degree" },
+] as const;
 
 export const about = {
   summary: `Software Developer con experiencia en desarrollo backend, optimización de procesos e integración de sistemas y APIs. Especializado en el diseño e implementación de pipelines de datos y sistemas que optimizan procesos operativos mediante Python y JavaScript.`,
@@ -57,20 +58,11 @@ export const experience = [
 ];
 
 export const skills = {
-  languages: ["Python", "JavaScript", "Java", "SQL", "TypeScript"],
-  frameworks: ["React", "Node.js", "Angular", "Next.js", "Tailwind CSS"],
-  tools: ["n8n", "Git", "Jenkins", "Docker", "AWS"],
-  concepts: [
-    "REST APIs",
-    "Data Pipelines",
-    "Web Scraping",
-    "Workflow Automation",
-    "CI/CD",
-    "AI Integrations",
-    "OpenAI API",
-    "PostgreSQL",
-    "MySQL",
-  ],
+  languages: ["Python", "JavaScript", "TypeScript", "Java", "SQL"],
+  frameworks: ["React", "Node.js", "Next.js", "Angular", "Tailwind CSS"],
+  automation: ["n8n", "OpenAI API", "AI Integrations", "Webhooks", "Workflow Automation"],
+  data: ["Data Pipelines", "Web Scraping", "REST APIs", "PostgreSQL", "MySQL"],
+  devops: ["AWS", "Docker", "Git", "Jenkins", "CI/CD", "GitHub Actions", "Vercel"],
 };
 
 export const n8nWorkflows = [

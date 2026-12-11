@@ -11,9 +11,9 @@ import { profile } from "@/config/content";
 const navItems = [
   { id: "about", key: "about" },
   { id: "experience", key: "experience" },
-  { id: "skills", key: "skills" },
   { id: "n8n", key: "n8n" },
   { id: "projects", key: "projects" },
+  { id: "skills", key: "skills" },
   { id: "contact", key: "contact" },
 ] as const;
 
@@ -30,27 +30,23 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Over the hero the background is always dark, so force light text until we scroll
-  const onDark = !isScrolled && !mobileOpen;
+  // Transparent while sitting on top of the hero, floating glass bar once scrolled
+  const atTop = !isScrolled && !mobileOpen;
 
-  const linkTone = onDark
-    ? "text-bone/70 hover:text-bone"
-    : "text-gray-600 dark:text-bone/70 hover:text-gray-900 dark:hover:text-bone";
+  const linkTone = "text-gray-600 dark:text-bone/70 hover:text-gray-900 dark:hover:text-bone";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
       <nav
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 md:px-6 ${
-          onDark
+          atTop
             ? "border-transparent bg-transparent"
             : "border-light-border/80 dark:border-white/10 bg-light/75 dark:bg-ink/70 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
         }`}
       >
         <a
           href="#"
-          className={`flex items-center gap-1 font-display text-2xl leading-none tracking-wide transition-colors ${
-            onDark ? "text-bone" : "text-gray-900 dark:text-bone"
-          }`}
+          className="flex items-center gap-1 font-display text-2xl leading-none tracking-wide text-gray-900 dark:text-bone transition-colors"
           aria-label="Inicio"
         >
           FG<span className="text-accent">.</span>
@@ -71,8 +67,8 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <LanguageToggle onDark={onDark} />
-          <ThemeToggle onDark={onDark} />
+          <LanguageToggle />
+          <ThemeToggle />
           <a
             href={profile.github}
             target="_blank"
@@ -94,11 +90,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className={`flex h-10 w-10 items-center justify-center rounded-full border lg:hidden ${
-            onDark
-              ? "border-white/15 text-bone"
-              : "border-light-border dark:border-white/15 text-gray-800 dark:text-bone"
-          }`}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-light-border dark:border-white/15 text-gray-800 dark:text-bone lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}

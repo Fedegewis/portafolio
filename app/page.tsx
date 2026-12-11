@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import ProductivityStack from "@/components/ProductivityStack";
 import N8nShowcase from "@/components/N8nShowcase";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
@@ -17,10 +16,9 @@ export default function Home() {
       <Hero />
       <About />
       <Experience />
-      <Skills />
-      <ProductivityStack />
       <N8nShowcase />
       <Projects />
+      <Skills />
       <Contact />
       <Footer />
       <FloatingContact />

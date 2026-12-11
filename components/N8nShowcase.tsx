@@ -34,7 +34,7 @@ export default function N8nShowcase() {
       />
 
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeader index="05" title={t.title} subtitle={t.subtitle} />
+        <SectionHeader index="03" title={t.title} subtitle={t.subtitle} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {workflowData.map((workflow, index) => {

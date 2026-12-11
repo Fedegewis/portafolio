@@ -6,36 +6,42 @@ import { Moon, Sun } from "lucide-react";
 export default function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   const [isDark, setIsDark] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
-    if (saved) {
-      setIsDark(saved === "dark");
-      if (saved === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    } else {
-      document.documentElement.classList.add("dark");
-    }
+    const dark = saved ? saved === "dark" : true;
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+    setReady(true);
   }, []);
 
   useEffect(() => {
+    // Don't write anything until the saved preference has been read,
+    // otherwise the initial `true` would overwrite a saved "light".
+    if (!ready) return;
     if (isDark) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
     localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+  }, [isDark, ready]);
 
   const toggleTheme = () => {
     if (isAnimating) return;
     setIsAnimating(true);
+    // Read the live theme from the page: there are two toggles (desktop + mobile menu)
+    // and their local state can drift apart.
+    const next = !document.documentElement.classList.contains("dark");
+    const apply = () => {
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
+      setIsDark(next);
+    };
 
     if (!document.startViewTransition) {
-      setIsDark(!isDark);
+      apply();
       setIsAnimating(false);
       return;
     }
@@ -49,7 +55,7 @@ export default function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
       }
     );
 
-    setIsDark(!isDark);
+    apply();
 
     setTimeout(() => setIsAnimating(false), 600);
   };
