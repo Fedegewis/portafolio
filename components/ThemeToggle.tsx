@@ -3,39 +3,45 @@
 import { useState, useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   const [isDark, setIsDark] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
-    if (saved) {
-      setIsDark(saved === "dark");
-      if (saved === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    } else {
-      document.documentElement.classList.add("dark");
-    }
+    const dark = saved ? saved === "dark" : true;
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+    setReady(true);
   }, []);
 
   useEffect(() => {
+    // Don't write anything until the saved preference has been read,
+    // otherwise the initial `true` would overwrite a saved "light".
+    if (!ready) return;
     if (isDark) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
     localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+  }, [isDark, ready]);
 
   const toggleTheme = () => {
     if (isAnimating) return;
     setIsAnimating(true);
+    // Read the live theme from the page: there are two toggles (desktop + mobile menu)
+    // and their local state can drift apart.
+    const next = !document.documentElement.classList.contains("dark");
+    const apply = () => {
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
+      setIsDark(next);
+    };
 
     if (!document.startViewTransition) {
-      setIsDark(!isDark);
+      apply();
       setIsAnimating(false);
       return;
     }
@@ -49,7 +55,7 @@ export default function ThemeToggle() {
       }
     );
 
-    setIsDark(!isDark);
+    apply();
 
     setTimeout(() => setIsAnimating(false), 600);
   };
@@ -57,10 +63,14 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg border border-light-border dark:border-dark-border text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-accent/30 transition-all duration-200"
+      className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 hover:border-accent/60 ${
+        onDark
+          ? "border-white/15 bg-white/[0.04] text-bone/70 hover:text-bone"
+          : "border-light-border dark:border-white/15 bg-white/60 dark:bg-white/[0.04] text-gray-600 dark:text-bone/70 hover:text-gray-900 dark:hover:text-bone"
+      }`}
       aria-label="Toggle theme"
     >
-      {isDark ? <Moon size={18} /> : <Sun size={18} />}
+      {isDark ? <Moon size={16} /> : <Sun size={16} />}
     </button>
   );
 }

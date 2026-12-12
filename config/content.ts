@@ -13,11 +13,12 @@ export const profile = {
   cvUrl: "/Federico_Gewisgold_CV.pdf",
 };
 
+// Labels live in translations.stats (years, timeReduced, degree), in this order
 export const heroStats = [
-  { value: "40–60%", label: "Tiempo manual reducido" },
-  { value: "3+", label: "APIs integradas" },
-  { value: "1000+", label: "Datos procesados/mes" },
-];
+  { value: "4+", key: "years" },
+  { value: "40–60%", key: "timeReduced" },
+  { value: "UADE", key: "degree" },
+] as const;
 
 export const about = {
   summary: `Software Developer con experiencia en desarrollo backend, optimización de procesos e integración de sistemas y APIs. Especializado en el diseño e implementación de pipelines de datos y sistemas que optimizan procesos operativos mediante Python y JavaScript.`,
@@ -57,20 +58,11 @@ export const experience = [
 ];
 
 export const skills = {
-  languages: ["Python", "JavaScript", "Java", "SQL", "TypeScript"],
-  frameworks: ["React", "Node.js", "Angular", "Next.js", "Tailwind CSS"],
-  tools: ["n8n", "Git", "Jenkins", "Docker", "AWS"],
-  concepts: [
-    "REST APIs",
-    "Data Pipelines",
-    "Web Scraping",
-    "Workflow Automation",
-    "CI/CD",
-    "AI Integrations",
-    "OpenAI API",
-    "PostgreSQL",
-    "MySQL",
-  ],
+  languages: ["Python", "JavaScript", "TypeScript", "Java", "SQL"],
+  frameworks: ["React", "Node.js", "Next.js", "Angular", "Tailwind CSS"],
+  automation: ["n8n", "OpenAI API", "AI Integrations", "Webhooks", "Workflow Automation"],
+  data: ["Data Pipelines", "Web Scraping", "REST APIs", "PostgreSQL", "MySQL"],
+  devops: ["AWS", "Docker", "Git", "Jenkins", "CI/CD", "GitHub Actions", "Vercel"],
 };
 
 export const n8nWorkflows = [
@@ -118,9 +110,9 @@ export const n8nWorkflows = [
       "Dashboard de monitoreo que recolecta errores de APIs y sistemas, notificando automáticamente a Slack/Telegram para respuesta inmediata.",
     problem: "Los errores en producción se detectaban horas después, causando impacto negativo en usuarios y tiempo de resolución.",
     solution: "Flujo de n8n que monitorea logs, detecta errores y envía alertas inmediatas a canales de Slack/Telegram.",
-    result: "Tiempo de respuesta ante errores reducido de horas a minutos. 90% menos downtime.",
+    result: "En desarrollo. Objetivo: detectar errores de producción en minutos en lugar de horas.",
     technologies: ["n8n", "Slack API", "Telegram Bot", "Error Tracking"],
-    status: "active",
+    status: "development",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
     image: null,
     metrics: [

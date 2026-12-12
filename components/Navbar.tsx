@@ -6,112 +6,118 @@ import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "@/hooks/useLanguage";
 import { translations } from "@/config/translations";
+import { profile } from "@/config/content";
 
 const navItems = [
-  { id: "about", labelKey: "nav.about" },
-  { id: "experience", labelKey: "nav.experience" },
-  { id: "skills", labelKey: "nav.skills" },
-  { id: "n8n", labelKey: "nav.n8n" },
-  { id: "projects", labelKey: "nav.projects" },
-  { id: "contact", labelKey: "nav.contact" },
-];
+  { id: "about", key: "about" },
+  { id: "experience", key: "experience" },
+  { id: "n8n", key: "n8n" },
+  { id: "projects", key: "projects" },
+  { id: "skills", key: "skills" },
+  { id: "contact", key: "contact" },
+] as const;
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { lang } = useLanguage();
-  const t = translations[lang];
+  const t = translations[lang].nav;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const getLabel = (key: string) => {
-    const keys = key.split(".");
+  // Transparent while sitting on top of the hero, floating glass bar once scrolled
+  const atTop = !isScrolled && !mobileOpen;
 
-    const result = keys.reduce<any>((obj, k) => {
-      return obj?.[k];
-    }, t);
+  const linkTone = "text-gray-600 dark:text-bone/70 hover:text-gray-900 dark:hover:text-bone";
 
-    return (result as string) || key;
-  };
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-light/90 dark:bg-dark/90 backdrop-blur-xl border-b border-light-border dark:border-dark-border"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold bg-gradient-to-r from-accent to-purple-400 bg-clip-text text-transparent">
-          FG
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
+      <nav
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 md:px-6 ${
+          atTop
+            ? "border-transparent bg-transparent"
+            : "border-light-border/80 dark:border-white/10 bg-light/75 dark:bg-ink/70 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
+        }`}
+      >
+        <a
+          href="#"
+          className="flex items-center gap-1 font-display text-2xl leading-none tracking-wide text-gray-900 dark:text-bone transition-colors"
+          aria-label="Inicio"
+        >
+          FG<span className="text-accent">.</span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+                className={`group relative text-sm transition-colors duration-200 ${linkTone}`}
               >
-                {getLabel(item.labelKey)}
+                {t[item.key]}
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden items-center gap-2 lg:flex">
           <LanguageToggle />
           <ThemeToggle />
           <a
-            href="https://github.com/Fedegewis"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className={`flex h-9 w-9 items-center justify-center transition-colors ${linkTone}`}
             aria-label="GitHub"
           >
-            <Github size={18} />
+            <Github size={17} />
           </a>
           <a
-            href="https://www.linkedin.com/in/federico-gewisgold-8729b5187"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className={`flex h-9 w-9 items-center justify-center transition-colors ${linkTone}`}
             aria-label="LinkedIn"
           >
-            <Linkedin size={18} />
+            <Linkedin size={17} />
           </a>
         </div>
 
         <button
-          className="md:hidden text-gray-600 dark:text-gray-300"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-light-border dark:border-white/15 text-gray-800 dark:text-bone lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden bg-light-card dark:bg-dark-card border-t border-light-border dark:border-dark-border">
-          <ul className="px-6 py-4 space-y-3">
-            {navItems.map((item) => (
-              <li key={item.id}>
+        <div className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-light-border dark:border-white/10 bg-light/95 dark:bg-ink/95 backdrop-blur-xl lg:hidden">
+          <ul className="px-6 py-4">
+            {navItems.map((item, i) => (
+              <li key={item.id} className="border-b border-light-border dark:border-white/5 last:border-0">
                 <a
                   href={`#${item.id}`}
-                  className="block text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  className="flex items-baseline gap-3 py-3 font-display text-3xl uppercase text-gray-900 dark:text-bone transition-colors hover:text-accent"
                   onClick={() => setMobileOpen(false)}
                 >
-                  {getLabel(item.labelKey)}
+                  <span className="font-grotesk text-xs text-accent">0{i + 1}</span>
+                  {t[item.key]}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="px-6 pb-4 flex items-center gap-3">
+          <div className="flex items-center gap-3 px-6 pb-5">
             <LanguageToggle />
+            <ThemeToggle />
           </div>
         </div>
       )}

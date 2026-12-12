@@ -4,168 +4,136 @@ import Image from "next/image";
 import { projects } from "@/config/content";
 import { translations } from "@/config/translations";
 import { useLanguage } from "@/hooks/useLanguage";
-import { ExternalLink, Github, Video } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { ArrowUpRight, Github, Video } from "lucide-react";
+import SectionHeader from "./ui/SectionHeader";
 
 export default function Projects() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const { ref, isVisible } = useScrollAnimation();
   const { lang } = useLanguage();
   const t = translations[lang].projects;
   const projectItems = t.items || projects;
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="projects" className="section-padding">
-      <div ref={ref} className={`max-w-5xl mx-auto transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-accent font-mono text-sm">06.</span>
-          <h2 className="section-title text-gray-900 dark:text-white">{t.title}</h2>
-        </div>
-        <p className="section-subtitle dark:text-gray-400 text-gray-600">{t.subtitle}</p>
+    <section id="projects" ref={ref} className="section-padding">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader index="04" title={t.title} subtitle={t.subtitle} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {projectItems.map((project: any, index: number) => (
-            <div
-              key={index}
-              className={`card card-hover group relative overflow-hidden transition-all duration-700 delay-${(index + 1) * 150} ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} bg-light-card dark:bg-dark-card border-light-border dark:border-dark-border`}
-            >
-              <div
-                className="absolute top-0 left-0 w-full h-1 opacity-60"
-                style={{ background: `linear-gradient(to right, ${projects[index].accentColor}, transparent)` }}
-              />
+        <div className="space-y-6">
+          {projectItems.map((project: any, index: number) => {
+            const data = projects[index];
+            return (
+              <article
+                key={index}
+                className={`card card-hover group relative overflow-hidden p-8 md:p-12 transition-all duration-700 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+                style={{ transitionDelay: `${index * 150}ms` }}
+              >
+                {/* Oversized outlined index in the corner */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[10rem] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,107,53,0.25)] transition-transform duration-700 group-hover:-translate-y-2 md:text-[14rem]"
+                >
+                  0{index + 1}
+                </span>
 
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-center gap-4">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
-                    style={{ backgroundColor: `${projects[index].accentColor}15` }}
-                  >
-                    {projects[index].emoji}
+                <div className="relative">
+                  <div className="mb-4 flex flex-wrap items-center gap-3">
+                    <span className="eyebrow text-accent-strong">{project.category}</span>
+                    {data.highlight && (
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink">
+                        {t.featured}
+                      </span>
+                    )}
                   </div>
-                  <div>
-                    <span
-                      className="text-xs font-medium px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: `${projects[index].accentColor}15`, color: projects[index].accentColor }}
-                    >
-                      {project.category}
-                    </span>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mt-1 group-hover:text-accent transition-colors">
-                      {project.name}
-                    </h3>
-                  </div>
-                </div>
 
-                {projects[index].highlight && (
-                  <span className="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full font-medium">
-                    {t.featured}
-                  </span>
-                )}
-              </div>
+                  <h3 className="mb-6 font-display text-5xl uppercase leading-[0.9] text-gray-900 dark:text-bone md:text-7xl">
+                    {project.name}
+                  </h3>
 
-              {project.impact && (
-                <div className="flex items-center gap-2 mb-4 px-3 py-2 bg-accent/5 border border-accent/20 rounded-lg">
-                  <span className="text-xs font-medium text-accent">{t.impact}:</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400">{project.impact}</span>
-                </div>
-              )}
+                  {project.impact && (
+                    <p className="mb-6 max-w-3xl border-l-2 border-accent pl-4 text-gray-900 dark:text-bone">
+                      <span className="eyebrow mr-2 text-accent-strong">{t.impact}</span>
+                      {project.impact}
+                    </p>
+                  )}
 
-              {projects[index].image && (
-                <div className="bg-gradient-to-br from-light to-light-card dark:from-dark dark:to-dark-card rounded-xl border border-light-border dark:border-dark-border overflow-hidden mb-6">
-                  <Image
-                    src={projects[index].image}
-                    alt={`Proyecto: ${project.name}`}
-                    width={600}
-                    height={340}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              )}
+                  <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:gap-12">
+                    <div>
+                      {data.image && (
+                        <div className="mb-6 overflow-hidden rounded-2xl border border-light-border dark:border-white/10">
+                          <Image
+                            src={data.image}
+                            alt={`Proyecto: ${project.name}`}
+                            width={800}
+                            height={450}
+                            className="h-auto w-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <p className="leading-relaxed text-gray-600 dark:text-gray-400">{project.description}</p>
+                    </div>
 
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">{project.description}</p>
-
-              {projects[index].technicalDetails && (
-                <div className="mb-5 p-4 bg-light dark:bg-dark rounded-xl border border-light-border dark:border-dark-border">
-                  <h4 className="text-xs font-semibold text-gray-900 dark:text-white mb-3">{t.technicalDetails || "Technical Details"}</h4>
-                  <div className="grid grid-cols-2 gap-2">
-                    {Object.entries(projects[index].technicalDetails as Record<string, string>).map(([key, value]) => (
-                      <div key={key} className="flex items-start gap-2">
-                        <span className="text-accent text-xs">•</span>
-                        <span className="text-xs text-gray-600 dark:text-gray-400">{value}</span>
+                    <div>
+                      {data.technicalDetails && (
+                        <div className="mb-6">
+                          <h4 className="eyebrow mb-3">{t.technicalDetails || "Technical Details"}</h4>
+                          <ul>
+                            {Object.values(data.technicalDetails as Record<string, string>).map((value) => (
+                              <li
+                                key={value}
+                                className="border-t border-light-border dark:border-white/10 py-2.5 text-sm text-gray-700 dark:text-gray-300"
+                              >
+                                {value}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      <div className="flex flex-wrap gap-2">
+                        {data.technologies.map((tech: string) => (
+                          <span key={tech} className="tag">
+                            {tech}
+                          </span>
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </div>
+
+                  {(data.demoUrl || data.videoUrl || data.repoUrl || data.github || data.live) && (
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                      {(data.live || data.demoUrl) && (
+                        <a
+                          href={(data.live || data.demoUrl)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary"
+                        >
+                          {data.live ? t.viewLive : "Demo"} <ArrowUpRight size={14} />
+                        </a>
+                      )}
+                      {data.videoUrl && (
+                        <a href={data.videoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                          <Video size={14} /> Video
+                        </a>
+                      )}
+                      {(data.repoUrl || data.github) && (
+                        <a
+                          href={(data.repoUrl || data.github)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-ghost"
+                        >
+                          <Github size={14} /> {t.viewSource}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
-              )}
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {projects[index].technologies.map((tech: string) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1.5 bg-light dark:bg-dark text-gray-600 dark:text-gray-400 text-xs rounded-lg border border-light-border dark:border-dark-border hover:border-accent/30 transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {projects[index].demoUrl && (
-                  <a
-                    href={projects[index].demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white bg-accent hover:bg-accent-light px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
-                  >
-                    <ExternalLink size={14} /> Demo
-                  </a>
-                )}
-                {projects[index].videoUrl && (
-                  <a
-                    href={projects[index].videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 border border-purple-500/30 hover:border-purple-500/50 bg-purple-500/10 hover:bg-purple-500/20 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
-                  >
-                    <Video size={14} /> Video
-                  </a>
-                )}
-                {(projects[index].repoUrl || projects[index].github) && (
-                  <a
-                    href={projects[index].repoUrl || projects[index].github!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-light-border dark:border-dark-border hover:border-accent/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
-                  >
-                    <Github size={14} /> {t.viewSource}
-                  </a>
-                )}
-                {projects[index].live && (
-                  <a
-                    href={projects[index].live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white bg-accent hover:bg-accent-light px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
-                  >
-                    {t.viewLive} <ExternalLink size={14} />
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
