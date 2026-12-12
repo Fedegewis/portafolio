@@ -1,29 +1,36 @@
 import { ImageResponse } from "next/og";
+import { loadGoogleFont } from "@/lib/ogFont";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default async function Icon() {
+  const font = await loadGoogleFont("Bebas Neue", "FG.");
+
   return new ImageResponse(
     (
       <div
         style={{
-          fontSize: 20,
-          background: "#6366f1",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "white",
-          borderRadius: 6,
+          background: "#0c0b0a",
+          borderRadius: 7,
+          color: "#ece8e1",
+          fontSize: font ? 24 : 18,
           fontWeight: 800,
-          fontFamily: "Inter, system-ui, sans-serif",
+          fontFamily: font ? "Bebas Neue" : "sans-serif",
+          paddingTop: font ? 3 : 0,
         }}
       >
-        FG
+        FG<span style={{ color: "#ff6b35" }}>.</span>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: font ? [{ name: "Bebas Neue", data: font, style: "normal", weight: 400 }] : [],
+    }
   );
 }
