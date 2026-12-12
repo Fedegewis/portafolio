@@ -85,6 +85,7 @@ export const translations = {
       title: "Automatización & n8n",
       subtitle: "Workflows que diseñé e implementé",
       active: "Activo",
+      inDevelopment: "En desarrollo",
       viewWorkflow: "Ver workflow",
       problem: "Problema",
       solution: "Solución",
@@ -125,7 +126,7 @@ export const translations = {
             "Dashboard de monitoreo que recolecta errores de APIs y sistemas, notificando automáticamente a Slack/Telegram para respuesta inmediata.",
           problem: "Los errores en producción se detectaban horas después, causando impacto negativo en usuarios y tiempo de resolución.",
           solution: "Flujo de n8n que monitorea logs, detecta errores y envía alertas inmediatas a canales de Slack/Telegram.",
-          result: "Tiempo de respuesta ante errores reducido de horas a minutos. 90% menos downtime.",
+          result: "En desarrollo. Objetivo: detectar errores de producción en minutos en lugar de horas.",
           metrics: [
             { label: "Errores detectados", value: "—" },
             { label: "Alertas enviadas", value: "—" },
@@ -268,6 +269,7 @@ export const translations = {
       title: "Automation & n8n",
       subtitle: "Workflows I designed and implemented",
       active: "Active",
+      inDevelopment: "In development",
       viewWorkflow: "View workflow",
       problem: "Problem",
       solution: "Solution",
@@ -308,7 +310,7 @@ export const translations = {
             "Monitoring dashboard that collects errors from APIs and systems, automatically notifying Slack/Telegram for immediate response.",
           problem: "Production errors were detected hours later, causing negative impact on users and resolution time.",
           solution: "n8n flow that monitors logs, detects errors, and sends immediate alerts to Slack/Telegram channels.",
-          result: "Response time to errors reduced from hours to minutes. 90% less downtime.",
+          result: "In development. Goal: detect production errors in minutes instead of hours.",
           metrics: [
             { label: "Errors detected", value: "—" },
             { label: "Alerts sent", value: "—" },

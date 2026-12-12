@@ -64,8 +64,17 @@ export default function N8nShowcase() {
                     </div>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-light-border dark:border-white/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-gray-500">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
-                    {t.active}
+                    {n8nWorkflows[index].status === "development" ? (
+                      <>
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        {t.inDevelopment}
+                      </>
+                    ) : (
+                      <>
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+                        {t.active}
+                      </>
+                    )}
                   </span>
                 </div>
 

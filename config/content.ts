@@ -110,9 +110,9 @@ export const n8nWorkflows = [
       "Dashboard de monitoreo que recolecta errores de APIs y sistemas, notificando automáticamente a Slack/Telegram para respuesta inmediata.",
     problem: "Los errores en producción se detectaban horas después, causando impacto negativo en usuarios y tiempo de resolución.",
     solution: "Flujo de n8n que monitorea logs, detecta errores y envía alertas inmediatas a canales de Slack/Telegram.",
-    result: "Tiempo de respuesta ante errores reducido de horas a minutos. 90% menos downtime.",
+    result: "En desarrollo. Objetivo: detectar errores de producción en minutos en lugar de horas.",
     technologies: ["n8n", "Slack API", "Telegram Bot", "Error Tracking"],
-    status: "active",
+    status: "development",
     link: "https://pruebas-n8n.iyqacw.easypanel.host/home/workflows",
     image: null,
     metrics: [
