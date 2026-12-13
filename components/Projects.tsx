@@ -76,11 +76,11 @@ export default function Projects() {
                     </div>
 
                     <div>
-                      {data.technicalDetails && (
+                      {(project.technicalDetails || data.technicalDetails) && (
                         <div className="mb-6">
                           <h4 className="eyebrow mb-3">{t.technicalDetails || "Technical Details"}</h4>
                           <ul>
-                            {Object.values(data.technicalDetails as Record<string, string>).map((value) => (
+                            {(Object.values(project.technicalDetails || data.technicalDetails) as string[]).filter(Boolean).map((value) => (
                               <li
                                 key={value}
                                 className="border-t border-light-border dark:border-white/10 py-2.5 text-sm text-gray-700 dark:text-gray-300"
